@@ -1,0 +1,35 @@
+<!--pages/edit/edit.wxml-->
+<view class="tabs">
+  <view wx:for="{{types}}" wx:key="*this"
+        class="tab {{item === current ? 'active' : ''}}"
+        bindtap="switchType" data-type="{{item}}">{{item}}</view>
+</view>
+
+<view class="custom-tip" wx:if="{{current === '自定义'}}">
+  自定义菜单：这里没有预设菜品，全部由你自己添加
+</view>
+<view class="hint">权重越大越容易被抽中，设为 0 则不会被抽到</view>
+
+<view class="list">
+  <view class="row" wx:for="{{list}}" wx:key="name">
+    <view class="name">{{item.name}}</view>
+    <view class="percent">{{item.percent}}%</view>
+    <view class="stepper">
+      <view class="step" bindtap="minus" data-index="{{index}}">－</view>
+      <view class="num">{{item.weight}}</view>
+      <view class="step" bindtap="plus" data-index="{{index}}">＋</view>
+    </view>
+    <view class="del" bindtap="remove" data-index="{{index}}">删除</view>
+  </view>
+
+  <view wx:if="{{!list.length}}" class="empty">
+    {{current === '自定义' ? '这里是空的，自己添加你想吃的吧' : '这个类型还没有菜品，在下面添加吧'}}
+  </view>
+</view>
+
+<view class="addbar">
+  <input class="input" value="{{newName}}" bindinput="onInput"
+         placeholder="{{current === '自定义' ? '自己添加你想吃的…' : '添加到「' + current + '」'}}"
+         confirm-type="done" bindconfirm="add" />
+  <button class="addbtn" bindtap="add">添加</button>
+</view>

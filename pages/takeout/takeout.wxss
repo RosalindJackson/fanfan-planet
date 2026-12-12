@@ -1,0 +1,25 @@
+/* pages/takeout/takeout.wxss */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 30rpx 30rpx 0;
+}
+.card {
+  width: 48%;
+  height: 280rpx;
+  margin-bottom: 24rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
+  border-radius: 24rpx;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+}
+.card:active { opacity: 0.85; }
+.icon { font-size: 64rpx; }
+.name { font-size: 34rpx; font-weight: bold; }
+.desc { margin-top: 6rpx; font-size: 22rpx; opacity: 0.9; }
+.more { padding: 20rpx 0 40rpx; text-align: center; font-size: 24rpx; color: #bbb; }

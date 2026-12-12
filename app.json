@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/takeout/takeout",
+    "pages/edit/edit",
+    "pages/wheel/wheel"
+  ],
+  "window": {
+    "navigationBarTitleText": "饭饭星球",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fffaf0"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/takeout/takeout",
+        "text": "外卖",
+        "iconPath": "images/takeout.png",
+        "selectedIconPath": "images/takeout-active.png"
+      }
+    ]
+  },
+  "style": "v2"
+}

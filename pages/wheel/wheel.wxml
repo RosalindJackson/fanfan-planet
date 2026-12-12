@@ -1,0 +1,62 @@
+<view class="page">
+  <view class="stage">
+    <view class="wheel-box">
+      <view class="pointer"></view>
+
+      <!-- 转盘：整块一起旋转 -->
+      <view class="rotor" style="transform: rotate({{rotation}}deg);">
+        <view class="disc" style="background: {{wheelBg}};"></view>
+
+        <block wx:if="{{sectors.length > 1}}">
+          <view class="line" wx:for="{{sectors}}" wx:key="name"
+                style="transform: rotate({{item.start}}deg);"></view>
+        </block>
+
+        <view class="label" wx:for="{{sectors}}" wx:key="name"
+              style="transform: rotate({{item.mid - 90}}deg); font-size: {{item.fs}}rpx;">{{item.label}}</view>
+
+        <view class="empty-tip" wx:if="{{!sectors.length}}">长按转盘添加选项</view>
+      </view>
+
+      <view class="hub">{{spinning ? '…' : 'GO'}}</view>
+      <!-- 透明触摸层：点击转盘开始，长按编辑 -->
+      <view class="touch-layer" bindtap="spin" bindlongpress="openEdit"></view>
+    </view>
+
+    <view class="result">
+      <block wx:if="{{result}}">今天{{verb}}：<text class="result-name">{{result}}</text></block>
+    </view>
+    <view class="tip">点击转盘开始 · 长按转盘编辑选项</view>
+  </view>
+
+  <!-- 编辑面板 -->
+  <view class="mask" wx:if="{{showEdit}}" bindtap="closeEdit" catchtouchmove="noop"></view>
+  <view class="sheet" wx:if="{{showEdit}}">
+    <view class="sheet-head">
+      <view class="sheet-title">编辑选项</view>
+      <view class="sheet-done" bindtap="closeEdit">完成</view>
+    </view>
+    <view class="sheet-hint">权重越大，转盘上占比越大；设为 0 则不参与抽取</view>
+
+    <scroll-view class="sheet-list" scroll-y>
+      <view class="row" wx:for="{{list}}" wx:key="name">
+        <view class="name">{{item.name}}</view>
+        <view class="percent">{{item.percent}}%</view>
+        <view class="stepper">
+          <view class="step" bindtap="minus" data-index="{{index}}">－</view>
+          <view class="num">{{item.weight}}</view>
+          <view class="step" bindtap="plus" data-index="{{index}}">＋</view>
+        </view>
+        <view class="del" bindtap="remove" data-index="{{index}}">删除</view>
+      </view>
+      <view wx:if="{{!list.length}}" class="empty">还没有选项，在下面添加吧</view>
+    </scroll-view>
+
+    <view class="sheet-foot">
+      <input class="input" value="{{newName}}" maxlength="12" placeholder="添加新选项"
+             bindinput="onInput" confirm-type="done" bindconfirm="add" />
+      <button class="addbtn" bindtap="add">添加</button>
+    </view>
+    <view class="reset" bindtap="reset">恢复默认选项</view>
+  </view>
+</view>

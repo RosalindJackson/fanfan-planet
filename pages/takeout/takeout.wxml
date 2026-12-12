@@ -1,0 +1,13 @@
+<!--pages/takeout/takeout.wxml-->
+<view class="grid">
+  <view class="card" wx:for="{{series}}" wx:key="id"
+        style="background: linear-gradient(135deg, {{item.color[0]}}, {{item.color[1]}});"
+        bindtap="openSeries" data-id="{{item.id}}">
+    <view class="icon">{{item.icon}}</view>
+    <view>
+      <view class="name">{{item.name}}</view>
+      <view class="desc">{{item.desc}}</view>
+    </view>
+  </view>
+</view>
+<view class="more">更多系列，敬请期待…</view>

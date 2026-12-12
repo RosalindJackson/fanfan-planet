@@ -1,0 +1,176 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20rpx 40rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 60rpx;
+}
+
+.wheel-box { position: relative; width: 620rpx; height: 620rpx; }
+
+/* 转盘整体，转动动画在这里（时间要和 wheel.js 里的 DURATION 一致） */
+.rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 10rpx #fff, 0 16rpx 40rpx rgba(255, 156, 110, 0.4);
+  transition: transform 5000ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.disc {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* 分割线：从圆心向正上方，绕圆心旋转 */
+.line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4rpx;
+  height: 50%;
+  margin-left: -2rpx;
+  background: #fff;
+  transform-origin: 50% 100%;
+}
+
+/* 文字：从圆心向右延伸，绕圆心旋转到扇形中线，文字靠外圈 */
+.label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 40rpx;
+  line-height: 40rpx;
+  margin-top: -20rpx;
+  padding-right: 28rpx;
+  box-sizing: border-box;
+  text-align: right;
+  white-space: nowrap;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 1rpx 3rpx rgba(0, 0, 0, 0.25);
+  transform-origin: 0 50%;
+}
+.empty-tip {
+  position: absolute;
+  left: 0; right: 0;
+  top: 62%;
+  text-align: center;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.pointer {
+  position: absolute;
+  top: -30rpx;
+  left: 50%;
+  margin-left: -22rpx;
+  width: 0;
+  height: 0;
+  border-left: 22rpx solid transparent;
+  border-right: 22rpx solid transparent;
+  border-top: 48rpx solid #f5222d;
+  z-index: 5;
+}
+.hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120rpx;
+  height: 120rpx;
+  margin: -60rpx 0 0 -60rpx;
+  border-radius: 50%;
+  background: #fff;
+  color: #f5222d;
+  font-size: 34rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.25);
+  z-index: 3;
+}
+.touch-layer {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  z-index: 6;
+}
+
+.result { margin-top: 80rpx; min-height: 80rpx; font-size: 36rpx; color: #666; text-align: center; }
+.result-name { font-size: 52rpx; font-weight: bold; color: #d46b08; }
+.tip { margin-top: 16rpx; font-size: 24rpx; color: #bbb; }
+
+/* 编辑面板 */
+.mask {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+}
+.sheet {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  z-index: 101;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: slideUp 0.25s ease-out;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 30rpx; }
+.sheet-title { font-size: 32rpx; font-weight: bold; }
+.sheet-done { font-size: 30rpx; color: #07c160; }
+.sheet-hint { padding: 0 30rpx 16rpx; font-size: 24rpx; color: #999; }
+.sheet-list { height: 42vh; padding: 0 30rpx; box-sizing: border-box; }
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 20rpx;
+  margin-bottom: 14rpx;
+  background: #f8f8f8;
+  border-radius: 16rpx;
+}
+.name { flex: 1; font-size: 30rpx; word-break: break-all; }
+.percent { width: 110rpx; text-align: right; font-size: 24rpx; color: #d46b08; margin-right: 20rpx; }
+.stepper { display: flex; align-items: center; }
+.step {
+  width: 52rpx; height: 52rpx; line-height: 52rpx;
+  text-align: center;
+  background: #e8e8e8;
+  border-radius: 50%;
+  font-size: 30rpx;
+}
+.num { width: 60rpx; text-align: center; font-size: 28rpx; }
+.del { margin-left: 24rpx; font-size: 26rpx; color: #f5222d; }
+.empty { text-align: center; padding: 60rpx 0; color: #999; font-size: 28rpx; }
+
+.sheet-foot { display: flex; align-items: center; padding: 20rpx 30rpx 10rpx; }
+.input {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 24rpx;
+  margin-right: 20rpx;
+  background: #f5f5f5;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+}
+.addbtn { margin: 0; background: #07c160; color: #fff; font-size: 28rpx; border-radius: 36rpx; }
+.reset { padding: 16rpx 0 24rpx; text-align: center; font-size: 24rpx; color: #999; }
